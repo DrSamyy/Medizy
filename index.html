@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-teal">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mediz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0",
+    "xlsx": "https://aistudiocdn.com/xlsx@^0.18.5"
+  }
+}
+</script>
+<style>
+    :root {
+      --color-primary-rgb: 20 184 166;
+      --color-primary-light-rgb: 45 212 191;
+      --color-text-on-primary-rgb: 15 23 42;
+      --shadow-primary: 0 10px 15px -3px rgba(var(--color-primary-rgb), 0.2), 0 4px 6px -4px rgba(var(--color-primary-rgb), 0.2);
+    }
+    .theme-teal { --color-primary-rgb: 20 184 166; --color-primary-light-rgb: 45 212 191; --color-text-on-primary-rgb: 15 23 42; }
+    .theme-rose { --color-primary-rgb: 225 29 72; --color-primary-light-rgb: 244 63 94; --color-text-on-primary-rgb: 255 255 255; }
+    .theme-sky { --color-primary-rgb: 14 165 233; --color-primary-light-rgb: 59 130 246; --color-text-on-primary-rgb: 255 255 255; }
+    .theme-violet { --color-primary-rgb: 139 92 246; --color-primary-light-rgb: 167 139 250; --color-text-on-primary-rgb: 255 255 255; }
+    
+    body { font-family: 'Inter', sans-serif; }
+    ::selection { background-color: rgba(var(--color-primary-light-rgb), 0.8); color: rgb(var(--color-text-on-primary-rgb)); }
+    
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade-in { animation: fade-in 0.5s ease-in-out; }
+    
+    @keyframes correct-answer-pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.4); }
+        70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+        100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    }
+    @keyframes incorrect-answer-shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+    .animate-correct-answer { animation: correct-answer-pulse 0.8s ease-in-out; }
+    .animate-incorrect-answer { animation: incorrect-answer-shake 0.5s ease-in-out; }
+</style>
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-slate-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

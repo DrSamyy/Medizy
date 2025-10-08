@@ -1,0 +1,5 @@
+{
+  "name": "Mediz",
+  "description": "A clean and aesthetic quiz application. Users can paste their own multiple-choice questions from a Google Sheet (as CSV) and test their knowledge in a focused, one-by-one format.",
+  "requestFramePermissions": []
+}
